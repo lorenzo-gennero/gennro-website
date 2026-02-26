@@ -7,6 +7,7 @@ export default function TourDates() {
       <ul className="tour-dates__list">
         {tourDates.map((show, i) => (
           <li key={i} className="tour-dates__item">
+            {show.date && <span className="tour-dates__date">{show.date}</span>}
             <div className="tour-dates__headline">
               <span className="tour-dates__venue">{show.venue}</span>
               <span className="tour-dates__sep"> — </span>

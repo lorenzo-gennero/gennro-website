@@ -4,7 +4,7 @@ export default function ArtistHero() {
       <div className="artist-hero__overlay" />
       <div className="artist-hero__text">
         <h1 className="artist-hero__name">GENNRO</h1>
-        <p className="artist-hero__tagline">Underground House — DJ / Producer</p>
+        <p className="artist-hero__tagline">House — DJ / Producer</p>
       </div>
     </div>
   );

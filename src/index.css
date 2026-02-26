@@ -16,6 +16,29 @@ html, body, #root {
   min-height: 100%;
 }
 
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196, 163, 90, 0.15) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(196, 163, 90, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 163, 90, 0.35);
+}
+
 body {
   font-family: var(--font-mono);
   font-weight: 400;
@@ -51,11 +74,13 @@ a:hover {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 28px 40px 20px;
+  padding: 32px 40px;
+  max-width: 620px;
 }
 
 .right-panel {
-  flex: 1;
+  flex: 1 1 0%;
+  min-width: 0;
   position: relative;
 }
 
@@ -97,7 +122,7 @@ a:hover {
    ======================== */
 
 .tour-dates {
-  flex: 1;
+  padding-top: 16px;
 }
 
 .tour-dates__label {
@@ -139,6 +164,14 @@ a:hover {
 
 .tour-dates__city {
   color: var(--color-gold-dim);
+}
+
+.tour-dates__date {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold-dim);
+  opacity: 0.4;
 }
 
 .tour-dates__note {
@@ -184,7 +217,7 @@ a:hover {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   padding-left: 3%;
 }
 
@@ -200,9 +233,9 @@ a:hover {
 
 .artist-hero__tagline {
   font-size: 11px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: rgba(196, 163, 90, 0.65);
+  color: rgba(196, 163, 90, 0.55);
   user-select: none;
 }
 
@@ -211,7 +244,7 @@ a:hover {
    ======================== */
 
 .about-bio {
-  padding: 18px 0;
+  padding: 24px 0;
   border-top: 1px solid rgba(196, 163, 90, 0.18);
 }
 
@@ -351,17 +384,18 @@ a:hover {
   font-size: 11px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--color-gold-dim);
+  color: var(--color-gold);
   text-decoration: none;
-  opacity: 0.5;
-  transition: color 0.2s, opacity 0.2s, letter-spacing 0.2s, text-shadow 0.2s;
+  opacity: 0.7;
+  border: 1px solid rgba(196, 163, 90, 0.25);
+  padding: 10px 20px;
+  transition: color 0.2s, opacity 0.2s, border-color 0.2s;
 }
 
 .footer__press:hover {
   color: #f0d070;
   opacity: 1;
-  letter-spacing: 0.22em;
-  text-shadow: 0 0 10px rgba(240, 208, 112, 0.35);
+  border-color: var(--color-gold);
 }
 
 /* ========================
@@ -577,17 +611,20 @@ a:hover {
 
   .right-panel {
     height: 40vh;
+    height: 40svh;
     flex: none;
   }
 
   .artist-hero {
     position: relative;
     height: 40vh;
+    height: 40svh;
     padding-top: 100px;
   }
 
   .left-panel {
     padding: 32px 28px;
+    max-width: none;
   }
 
   .press-photos {
@@ -596,7 +633,14 @@ a:hover {
 }
 
 @media (max-width: 600px) {
+  html {
+    background-color: #000;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
   body {
+    background-color: #000;
     touch-action: manipulation;
   }
 
@@ -605,47 +649,64 @@ a:hover {
   }
 
   .left-panel {
-    padding: 24px 20px 32px;
-    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    padding: 32px 24px 40px;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
     justify-content: flex-start;
     gap: 0;
+    background-color: #111;
+  }
+
+  /* First track card flows seamlessly from the hero fade — no border */
+  .site-header + .track-card {
+    border-top: none;
+    padding-top: 0;
   }
 
   .right-panel {
     height: auto;
+    background-color: #000;
   }
 
   .artist-hero {
     height: 55vh;
+    height: 55svh;
     padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: 28px;
+    padding-bottom: 44px;
     align-items: flex-end;
-    justify-content: center;
+    justify-content: flex-start;
     background-size: cover;
-    background-position: center 65%;
+    background-position: center 72%;
   }
 
   .artist-hero__overlay {
     background:
-      linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, transparent 35%, rgba(26,46,46,0.92) 100%);
+      linear-gradient(to bottom,
+        rgba(0,0,0,0.2) 0%,
+        transparent 30%,
+        transparent 55%,
+        rgba(17,17,17,0.3) 70%,
+        rgba(17,17,17,0.65) 85%,
+        rgba(17,17,17,1) 100%
+      );
   }
 
   .artist-hero__text {
-    padding-left: 0;
-    align-items: center;
-    text-align: center;
+    padding-left: 24px;
+    padding-right: 24px;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .artist-hero__name {
-    font-size: 42px;
-    letter-spacing: 0.08em;
+    font-size: 38px;
+    letter-spacing: 0.1em;
     text-shadow: 0 2px 30px rgba(0,0,0,0.7), 0 0 60px rgba(0,0,0,0.4);
   }
 
   .artist-hero__tagline {
     font-size: 10px;
     letter-spacing: 0.18em;
-    color: rgba(196, 163, 90, 0.8);
+    color: rgba(196, 163, 90, 0.7);
     text-shadow: 0 1px 12px rgba(0,0,0,0.6);
   }
 
@@ -654,34 +715,46 @@ a:hover {
     display: none;
   }
 
-  /* Booking contact: visible on mobile */
-  .booking-contact {
-    display: block;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--color-gold);
-    opacity: 0.6;
-    padding: 16px 0 0;
-    border-top: 1px solid rgba(196, 163, 90, 0.15);
+  /* Track cards: generous spacing, clean dividers */
+  .track-card {
+    padding: 32px 0 0;
+    border-top: 1px solid rgba(196, 163, 90, 0.08);
   }
 
-  /* Tour dates: reset flex stretch, add top separator */
+  .track-card__label {
+    margin-bottom: 10px;
+  }
+
+  .track-card__body {
+    padding: 14px 0;
+    min-height: 44px;
+    border-top: none;
+    border-bottom: none;
+  }
+
+  .track-card__title {
+    font-size: 14px;
+  }
+
+  /* Tour dates: breathe */
   .tour-dates {
-    flex: initial;
-    margin-bottom: 8px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(196, 163, 90, 0.15);
+    margin-bottom: 0;
+    padding: 32px 0 12px;
+    border-top: 1px solid rgba(196, 163, 90, 0.08);
   }
 
   .tour-dates__label {
-    margin-bottom: 14px;
+    margin-bottom: 18px;
     font-size: 10px;
   }
 
+  .tour-dates__date {
+    font-size: 10px;
+    opacity: 0.35;
+  }
+
   .tour-dates__list {
-    gap: 16px;
+    gap: 20px;
   }
 
   .tour-dates__venue {
@@ -695,41 +768,53 @@ a:hover {
 
   .tour-dates__note {
     font-size: 11px;
-    opacity: 0.5;
+    opacity: 0.45;
   }
 
-  /* About: more vertical space */
+  /* About: generous space, subtle */
   .about-bio {
-    padding: 24px 0;
+    padding: 32px 0;
+    border-top: 1px solid rgba(196, 163, 90, 0.08);
   }
 
   .about-bio__text {
     font-size: 13px;
-    line-height: 1.85;
+    line-height: 1.9;
+    color: #c8bfb0;
   }
 
-  /* Track cards: more space between them */
-  .track-card {
-    padding: 20px 0 0;
+  /* Booking CTA */
+  .booking-contact {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-gold-dim);
+    opacity: 0.5;
+    padding: 32px 0 0;
+    border-top: 1px solid rgba(196, 163, 90, 0.08);
+    transition: opacity 0.2s;
   }
 
-  .track-card__body {
-    padding: 14px 0;
-    min-height: 44px;
-  }
-
-  .track-card__title {
-    font-size: 14px;
-  }
-
-  /* Footer: wrap socials with more space */
+  /* Footer: clean separation */
   .footer {
-    padding-top: 28px;
+    padding-top: 32px;
+    margin-top: 0;
+    border-top: 1px solid rgba(196, 163, 90, 0.06);
+  }
+
+  .footer__press {
+    width: 100%;
+    text-align: center;
+    padding: 14px 20px;
+    transition: color 0.2s, opacity 0.2s, border-color 0.2s;
   }
 
   .footer__socials {
     flex-wrap: wrap;
     gap: 20px;
+    margin-bottom: 20px;
   }
 
   .footer__socials a {
@@ -744,7 +829,7 @@ a:hover {
     flex-direction: column;
     gap: 14px;
     align-items: flex-start;
-    padding-top: 8px;
+    padding-top: 0;
   }
 
   /* Press Kit page */
@@ -792,7 +877,12 @@ a:hover {
 
 @media (max-width: 380px) {
   .left-panel {
-    padding: 16px 12px;
+    padding: 28px 16px;
+  }
+
+  .artist-hero {
+    height: 50vh;
+    height: 50svh;
   }
 
   .artist-hero__name {

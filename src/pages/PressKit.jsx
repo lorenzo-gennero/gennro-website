@@ -22,23 +22,23 @@ export default function PressKit() {
         <section className="press-section">
           <p className="press-section__label">Biography — 30 Words</p>
           <p className="press-bio">
-            GENNRO is an Italian DJ and producer rooted in deep house and electronica.
-            His sets move between vinyl warmth and modern texture, building emotional
-            landscapes on dancefloors across Europe.
+            GENNRO is an Italian DJ and producer — former pro snowboarder who found
+            house music while rehabbing a knee in Bali. Based between Italy and Austria.
           </p>
         </section>
 
         <section className="press-section">
           <p className="press-section__label">Biography — 100 Words</p>
           <p className="press-bio">
-            GENNRO is a DJ and producer based in Turin, Italy. His work sits at the
-            intersection of deep house, ambient electronica, and leftfield club music —
-            favouring warmth over aggression, intention over impact. A dedicated vinyl
-            collector, his sets are built on feel: slow builds, patient transitions, and
-            the kind of musical honesty that holds a room without demanding it. He has
-            performed at venues across Italy and Austria, and continues to develop a
-            distinct sound that bridges the analogue and the digital. His debut releases
-            are available on SoundCloud.
+            GENNRO is a DJ and producer based between Italy and Austria. A former
+            professional snowboarder, he came to music during a long knee rehab in
+            Bali — what started as something to fill the downtime became the thing
+            that stayed. A couple of years spent as a resident DJ across different
+            spots gave him the space to find his sound, moving between deep house and
+            minimal house at his own pace. His sets are vinyl-rooted and unhurried:
+            patient transitions, warm textures, and a preference for feel over
+            technique. He continues to play across Europe, with original productions
+            on SoundCloud.
           </p>
         </section>
 
@@ -100,7 +100,7 @@ export default function PressKit() {
         {/* CONTACT */}
         <section className="press-section">
           <p className="press-section__label">Booking & Press Contact</p>
-          <a href="mailto:booking@gennro.com" className="press-email">
+          <a href="mailto:lorenzogenero@protonmail.com" className="press-email">
             booking@gennro.com
           </a>
         </section>

@@ -9,12 +9,12 @@ export default function Home() {
       <div className="left-panel">
         <div className="site-header">
           <span className="site-header__name">GENNRO</span>
-          <a href="mailto:booking@gennro.com" className="site-header__booking">
+          <a href="mailto:lorenzogenero@protonmail.com" className="site-header__booking">
             Bookings → booking@gennro.com
           </a>
         </div>
         <TrackCard
-          label="Latest Release"
+          label="Latest Track"
           title="Missing Pink"
           url="https://soundcloud.com/user-602282531/missing-pink"
         />
@@ -30,13 +30,8 @@ export default function Home() {
             GENNRO is a minimal house DJ based between Italy and Austria, delivering groove-driven, vinyl-focused sets.
           </p>
         </div>
-        <TrackCard
-          label="Private Demo"
-          title="Available on Request"
-          url="mailto:booking@gennro.com"
-        />
-        <a href="mailto:booking@gennro.com" className="booking-contact">
-          Bookings → booking@gennro.com
+        <a href="mailto:lorenzogenero@protonmail.com" className="booking-contact">
+          booking@gennro.com
         </a>
         <Footer />
       </div>
