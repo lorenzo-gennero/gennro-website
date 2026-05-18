@@ -605,30 +605,204 @@ a:hover {
    ======================== */
 
 @media (max-width: 1024px) {
+  html {
+    background-color: #000;
+  }
+
+  body {
+    background-color: #000;
+  }
+
   .app {
     flex-direction: column-reverse;
   }
 
   .right-panel {
-    height: 40vh;
-    height: 40svh;
+    height: 45vh;
+    height: 45svh;
     flex: none;
+    background-color: #000;
   }
 
   .artist-hero {
     position: relative;
-    height: 40vh;
-    height: 40svh;
-    padding-top: 100px;
+    height: 45vh;
+    height: 45svh;
+    padding-bottom: 40px;
+    padding-top: 0;
+    align-items: flex-end;
+    justify-content: flex-start;
+    background-position: center 65%;
+  }
+
+  .artist-hero__overlay {
+    background:
+      linear-gradient(to bottom,
+        rgba(0,0,0,0.2) 0%,
+        transparent 30%,
+        transparent 50%,
+        rgba(17,17,17,0.3) 65%,
+        rgba(17,17,17,0.65) 82%,
+        rgba(17,17,17,1) 100%
+      );
+  }
+
+  .artist-hero__text {
+    padding-left: 48px;
+    padding-right: 48px;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .left-panel {
-    padding: 32px 28px;
-    max-width: none;
+    padding: 40px 48px;
+    max-width: 720px;
+    margin: 0 auto;
+    background-color: #111;
+  }
+
+  .press-page {
+    padding: 56px 40px;
+  }
+
+  .press-inner {
+    max-width: 680px;
   }
 
   .press-photos {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Touch optimizations */
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* First track card flows seamlessly from hero fade */
+  .site-header + .track-card {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  /* Track cards: generous spacing, clean dividers */
+  .track-card {
+    padding: 28px 0 0;
+    border-top: 1px solid rgba(196, 163, 90, 0.08);
+  }
+
+  .track-card__body {
+    padding: 12px 0;
+    min-height: 44px;
+    border-top: none;
+    border-bottom: none;
+  }
+
+  .track-card__title {
+    font-size: 14px;
+  }
+
+  /* Tour dates: breathing room */
+  .tour-dates {
+    padding: 28px 0 12px;
+    border-top: 1px solid rgba(196, 163, 90, 0.08);
+  }
+
+  .tour-dates__list {
+    gap: 16px;
+  }
+
+  .tour-dates__item {
+    min-height: 44px;
+  }
+
+  .tour-dates__venue {
+    font-size: 14px;
+  }
+
+  /* About bio: readable on tablet */
+  .about-bio {
+    padding: 28px 0;
+    border-top: 1px solid rgba(196, 163, 90, 0.08);
+  }
+
+  .about-bio__text {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #c8bfb0;
+    max-width: 600px;
+  }
+
+  /* Booking CTA: visible on tablet */
+  .booking-contact {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-gold-dim);
+    opacity: 0.5;
+    padding: 28px 0 0;
+    border-top: 1px solid rgba(196, 163, 90, 0.08);
+    transition: opacity 0.2s;
+  }
+
+  /* Footer: clean separation */
+  .footer {
+    padding-top: 28px;
+    border-top: 1px solid rgba(196, 163, 90, 0.06);
+  }
+
+  .footer__socials {
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+
+  .footer__socials a {
+    padding: 6px 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .footer__press {
+    width: 100%;
+    text-align: center;
+    padding: 14px 20px;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  /* Press page refinements */
+  .press-rider__item {
+    gap: 20px;
+  }
+
+  .press-dl-btn {
+    padding: 12px 24px;
+  }
+
+  .press-footer {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 1024px) and (orientation: landscape) {
+  .right-panel {
+    height: 55vh;
+    height: 55svh;
+  }
+
+  .artist-hero {
+    height: 55vh;
+    height: 55svh;
   }
 }
 

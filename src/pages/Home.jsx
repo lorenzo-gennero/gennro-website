@@ -16,12 +16,12 @@ export default function Home() {
         <TrackCard
           label="Latest Track"
           title="Missing Pink"
-          url="https://soundcloud.com/user-602282531/missing-pink"
+          url="https://on.soundcloud.com/NFGCzGTcfAQR9QRsvb"
         />
         <TrackCard
           label="Latest Mix"
           title="Treasure Series — Vinyl Set"
-          url="https://soundcloud.com/user-602282531/treasure-series-vinyl-set"
+          url="https://soundcloud.com/gennrodj/treasure-series-vinyl-set"
         />
         <TourDates />
         <div className="about-bio">

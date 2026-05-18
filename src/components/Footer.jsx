@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 
 const socialLinks = [
   { name: "Instagram", url: "https://www.instagram.com/lgennero/" },
-  { name: "Soundcloud", url: "https://soundcloud.com/user-602282531" },
+  { name: "Soundcloud", url: "https://soundcloud.com/gennrodj" },
+  { name: "Bandcamp", url: "#" },
 ];
 
 export default function Footer() {
@@ -16,7 +17,6 @@ export default function Footer() {
         ))}
       </div>
       <div className="footer__bottom">
-        <span className="footer__copyright">&copy; 2026 GENNRO</span>
         <Link to="/press" className="footer__press">Press Kit</Link>
       </div>
     </footer>
